@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Tahoma;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+    color: #333;
+    overflow: hidden;
+    padding-top: 100px;
+}
+
+/* نص */
+h2 {
+    font-size: 32px;
+    transition: 0.5s;
+}
+
+/* شعر */
+.line {
+    opacity: 0;
+    font-size: 22px;
+    margin: 5px;
+    transition: 1s;
+}
+
+/* ازرار */
+button {
+    padding: 12px 30px;
+    margin: 10px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #ff69b4;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.15);
+}
+
+/* قلوب */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh);}
+    to {transform: translateY(-10vh);}
+}
+
+/* صورة (ستايل هيلو كيتي) */
+.sticker {
+    position: absolute;
+    width: 60px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- موسيقى -->
+<audio autoplay loop>
+<source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<h2 id="text">هلو زهراء</h2>
+
+<div id="buttons">
+<button onclick="next1()">هلو</button>
+</div>
+
+<div id="poem"></div>
+
+<script>
+
+// قلوب
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 200);
+
+// ستكرات (هيلو كيتي)
+function addStickers(){
+    let urls = [
+    "https://i.imgur.com/8QfQZ6F.png",
+    "https://i.imgur.com/J8bRZQp.png"
+    ];
+    urls.forEach((u,i)=>{
+        let img = document.createElement("img");
+        img.src = u;
+        img.className = "sticker";
+        img.style.top = (i*80+50)+"px";
+        img.style.left = (i%2==0?"10px":"90%");
+        document.body.appendChild(img);
+    });
+}
+
+// السيناريو
+function next1(){
+    change("تحبيني؟",
+    '<button onclick="yes1()">اي</button>' +
+    '<button onclick="no1()">لا</button>');
+}
+
+function yes1(){
+    change("لا انا اكثر",
+    '<button onclick="yes2()">لا انا اكثر</button>');
+}
+
+function yes2(){
+    change("مستحيل انا اكثر",
+    '<button onclick="end()">كافي</button>');
+}
+
+function no1(){
+    change("انجبي لج كولي اي",
+    '<button onclick="yes1()">اي</button>');
+}
+
+// نهاية + شعر
+function end(){
+    document.getElementById("text").innerText = "تعرفين شنو؟";
+    document.getElementById("buttons").innerHTML = "";
+    addStickers();
+
+    let lines = [
+    "احبج مو بس كلمة تنقال",
+    "احبج شي ساكن بكل الاحوال",
+    "وجودج يغير كل الاحوال",
+    "وكأنج دنيتي واني بدونج ما الي حال"
+    ];
+
+    let container = document.getElementById("poem");
+    container.innerHTML = "";
+
+    lines.forEach((line, i)=>{
+        let p = document.createElement("div");
+        p.className = "line";
+        p.innerText = line;
+        container.appendChild(p);
+
+        setTimeout(()=>{
+            p.style.opacity = 1;
+        }, i*1000);
+    });
+
+    // بعد الشعر
+    setTimeout(()=>{
+        change("عجبج؟",
+        '<button onclick="after1()">نعم</button><button onclick="after1()">نعم</button>');
+    }, lines.length * 1000 + 1000);
+}
+
+function after1(){
+    change("طبعا لازم يعجبج شفتلج حاطتله لايك واشتريته منهم ب 5000",
+    '<button onclick="after2()">اويي فديتت</button><button onclick="after2()">هم فديت</button>');
+}
+
+function after2(){
+    change("فديتج الج منغوليه 😉","");
+}
+
+// تغيير النص
+function change(text, buttons){
+    let t = document.getElementById("text");
+    t.style.opacity = 0;
+    setTimeout(() => {
+        t.innerText = text;
+        document.getElementById("buttons").innerHTML = buttons;
+        t.style.opacity = 1;
+    }, 300);
+}
+</script>
+
+</body>
+</html>
